@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+@theme {
+  /* Permanent Premium Dark Theme */
+  --color-background: #020617; /* slate-950 */
+  --color-foreground: #f8fafc; /* slate-50 */
+  
+  --color-card: #0f172a;       /* slate-900 */
+  --color-card-foreground: #f1f5f9; /* slate-100 */
+  
+  --color-popover: #020617;
+  --color-popover-foreground: #f8fafc;
+  
+  --color-primary: #10b981;    /* emerald-500 */
+  --color-primary-foreground: #ffffff;
+  
+  --color-secondary: #1e293b;  /* slate-800 */
+  --color-secondary-foreground: #f1f5f9;
+  
+  --color-muted: #1e293b;      /* slate-800 */
+  --color-muted-foreground: #64748b; /* slate-500 */
+  
+  --color-accent: #1e293b;
+  --color-accent-foreground: #f1f5f9;
+  
+  --color-destructive: #ef4444;
+  --color-destructive-foreground: #ffffff;
+  
+  --color-border: #1e293b;     /* slate-800 */
+  --color-input: #1e293b;
+  --color-ring: #10b981;
+  
+  --radius-lg: 1.25rem;
+  
+  --color-slate-850: #151e2e;
+  --color-slate-900: #0f172a;
+  --color-slate-950: #020617;
+  --color-emerald-400: #34d399;
+  --color-emerald-500: #10b981;
+  --color-emerald-600: #059669;
+  --color-gold-400: #fbbf24;
+  --color-gold-500: #f59e0b;
+  --color-gold-600: #d97706;
+  
+  --font-sans: 'Cairo', 'Inter', system-ui, sans-serif;
+}
+
+:root {
+  /* HSL Fallbacks for raw CSS functions if needed */
+  --background: 222.2 84% 4.9%;
+  --foreground: 210 40% 98%;
+  --card: 222.2 84% 8%;
+  --card-foreground: 210 40% 98%;
+  --border: 217.2 32.6% 17.5%;
+  --primary: 160 84% 39%;
+}
+
+* {
+  border-color: var(--color-border);
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-muted) transparent;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: 'Cairo', 'Inter', system-ui, sans-serif;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+.premium-glass {
+  background: rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+}
+
+/* Dynamic Grid Background */
+.dynamic-grid {
+  position: fixed;
+  inset: 0;
+  z-index: -20;
+  background-image: 
+    linear-gradient(rgba(16, 185, 129, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16, 185, 129, 0.07) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(circle at center, black, transparent 90%);
+  animation: grid-pulse 10s ease-in-out infinite alternate;
+}
+
+@keyframes grid-pulse {
+  from { opacity: 0.5; transform: scale(1); }
+  to { opacity: 1; transform: scale(1.05); }
+}
+
+/* News Ticker Bar */
+.ticker-container {
+  overflow: hidden;
+  white-space: nowrap;
+  background: rgba(15, 23, 42, 0.8);
+  border-bottom: 1px solid rgba(16, 185, 129, 0.2);
+  padding: 6px 0;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ticker-wrapper {
+  display: inline-flex;
+  gap: 3rem;
+  animation: ticker-slide 40s linear infinite;
+}
+
+@keyframes ticker-slide {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.ticker-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #94a3b8;
+}
+
+/* Sparkline Animations */
+.sparkline-path {
+  fill: none;
+  stroke: #10b981;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 4px rgba(16, 185, 129, 0.3));
+}
+
+.card-hover {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 10px 10px -5px rgba(0, 0, 0, 0.1);
+}
+
+@keyframes marquee-rtl {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+.animate-marquee {
+  animation: marquee-rtl 25s linear infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.tab-transition {
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.transition-theme {
+  transition: background-color 0.5s ease, border-color 0.5s ease, color 0.5s ease, box-shadow 0.5s ease;
+}

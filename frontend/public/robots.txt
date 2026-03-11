@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Sitemap link (Enable once you have a real sitemap.xml)
+# Sitemap: https://almawri.netlify.app/sitemap.xml
